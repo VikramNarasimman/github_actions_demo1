@@ -1,0 +1,24 @@
+name: Build nodejs app
+on:
+  workflow_disptch:
+    branches:
+      - main
+
+jobs:
+  job1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout the code
+        uses: actions/checkout@v4
+      - name: install nodejs
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      - name: install dependencies
+        run: npm install
+      - name: run tests
+        run: npm test
+      - name: build the app
+        run: npm run build
+      - name: deploy the app
+        run: npm run deploy
