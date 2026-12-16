@@ -2,7 +2,16 @@ name: Build nodejs app
 on:
   workflow_disptch:
     branches:
-      - main
+      - master
+    branches-ignore:
+      - dev
+      - test
+    pull_request:
+      branches:
+        - master
+      branches-ignore:
+        - dev
+        - test
 
 jobs:
   job1:
